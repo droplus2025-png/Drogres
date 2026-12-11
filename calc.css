@@ -1,0 +1,39 @@
+/* Quick sale: the calculator. Type 14+3×5+5×2+18, press "=": every term becomes an invoice line. */
+.calc{display:flex;flex-direction:column;gap:7px;padding:8px;min-height:0}
+.c-disp{direction:ltr;display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:#071027;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;min-height:58px;flex-shrink:0;overflow:hidden}
+.c-prev{font-size:.95rem;color:var(--lime);font-weight:800;white-space:nowrap;order:0}
+.c-expr{font-size:1.9rem;font-weight:900;color:#fff;letter-spacing:.5px;white-space:nowrap;overflow:hidden;direction:ltr;text-align:right;flex:1;order:1;unicode-bidi:isolate}
+.c-expr.empty{color:#5d6f9f}
+.c-kpad{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(50px,8.6vh,68px);gap:6px;direction:ltr;flex-shrink:0}
+.ck{border-radius:12px;font-size:1.7rem;font-weight:800;padding:0;min-height:0;box-shadow:0 4px 0 #0005}
+.ck:active{transform:translateY(2px);box-shadow:0 2px 0 #0005}
+.ck.dg{background:linear-gradient(#a9dc8c,#6aa84f);color:#0e2a06;box-shadow:0 4px 0 #3d6b2a}
+.ck.zero{background:linear-gradient(#c5e6b3,#93c47d);color:#0e2a06;box-shadow:0 4px 0 #5f8f4b}
+.ck.op{background:linear-gradient(#fff2cc,#f5c542);color:#5a3b00;box-shadow:0 4px 0 #b8861a}
+.ck.op.div{color:#1155cc}
+.ck.dot{background:linear-gradient(#fde5cd,#f6b26b);color:#5a2b00;box-shadow:0 4px 0 #b87a35}
+.ck.bk{background:linear-gradient(#f9b4b4,#e06666);color:#3b0707;box-shadow:0 4px 0 #a33a3a}
+.c-pay{display:grid;grid-template-columns:1.25fr .6fr 1.25fr;gap:6px;flex-shrink:0;direction:rtl}
+.c-paybtn{min-height:58px;border-radius:14px;background:linear-gradient(#4f9a2c,#2c6410);color:#fff;font-size:1.5rem;font-weight:900;box-shadow:0 4px 0 #173d08}
+.c-paybtn:disabled{opacity:.4}.c-paybtn.wait:not(:disabled){opacity:.55}
+.c-eq{min-height:58px;border-radius:14px;background:linear-gradient(#ffd966,#e3a622);color:var(--ink);font-size:1.9rem;font-weight:900;box-shadow:0 4px 0 #a97812}
+.c-eq.hot{background:linear-gradient(#ff7aa8,var(--hot2));color:#fff;box-shadow:0 4px 0 #7a0a30;animation:pulseHot 1s ease-in-out infinite}
+@keyframes pulseHot{50%{filter:brightness(1.25)}}
+.c-tot{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;background:linear-gradient(#5b97f0,#2f62c4);border-radius:14px;padding:0 8px;overflow:hidden;color:#fff;box-shadow:0 4px 0 #173a80}
+.c-tot .l{font-size:.85rem;opacity:.9;white-space:nowrap}.c-tot b{font-size:1.7rem;font-weight:900;white-space:nowrap}
+.c-lines{display:flex;flex-direction:column;gap:5px;overflow:auto;flex:1;min-height:90px}
+.cl{display:grid;direction:rtl;grid-template-columns:84px 56px 70px 1fr;align-items:center;gap:2px;background:linear-gradient(#ffeeb5,#ffd966);color:#3b2a00;border-radius:10px;min-height:50px;padding:0 6px;font-size:1.15rem;font-weight:800;text-align:center;flex-shrink:0;box-shadow:0 2px 0 #b8861a}
+.cl .n{direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:6px}
+.cl.dflt .n{color:#b45f06;font-style:italic}
+.cl .q.hot{background:var(--hot);color:#fff;border-radius:8px;padding:4px 0;box-shadow:0 0 10px #ff3d7f88}
+.cl:active{filter:brightness(.95)}
+.c-none{text-align:center;padding:14px}
+.qa-note{font-size:.85rem;color:var(--muted);margin-bottom:8px;text-align:center}
+.qa{display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+.qa .qx{font-size:1.6rem;font-weight:900;color:var(--gold)}
+.qb{min-width:96px;min-height:58px;border-radius:14px;background:var(--panel2);border:2px solid var(--line);color:var(--text);font-size:1.7rem;font-weight:900}
+.qb.on{background:linear-gradient(#ff7aa8,var(--hot2));border-color:#fff;color:#fff;box-shadow:0 0 14px var(--hot)}
+.qb.on::after{content:" ← الكمية";font-size:.7rem;font-weight:700}
+.btn.danger{background:#7d2430;border-color:#a03545}
+body.kb .c-lines{min-height:60px}body.kb .c-kpad{grid-auto-rows:44px}
+@media (min-width:900px){.c-kpad{grid-auto-rows:78px}.ck{font-size:2.1rem}.c-expr{font-size:2.4rem}.cl{min-height:60px;font-size:1.3rem}}

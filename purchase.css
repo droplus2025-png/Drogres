@@ -1,0 +1,19 @@
+/* Purchase screen: form on one side, lines + confirm on the other (stacked on a phone). */
+.twocol{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.c1,.c2{display:contents}
+.payrow{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+.totalbox{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:8px 14px}
+.totalbox .l{font-size:.8rem;color:var(--muted)}.totalbox .v{font-size:1.7rem;font-weight:800}
+.btn.teal{background:var(--teal);color:#06211c;border:0;font-size:1.5rem;font-weight:800}
+.res .p{color:var(--lime);font-weight:700}
+.line{display:grid;grid-template-columns:1fr 92px 80px 36px;gap:6px;align-items:center;background:var(--panel);border:1px solid #1f6b46;border-radius:12px;padding:6px 8px}
+.line .nm{font-weight:700;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line .x{background:none;color:var(--red);font-size:1.3rem;min-width:40px;min-height:40px}
+.pk-prices{display:flex;gap:10px;flex-wrap:wrap;font-weight:700}
+.pk-prices .a{color:#ff9f43}.pk-prices .v{color:var(--lime)}
+@media (min-width:900px){
+  .twocol{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+  .c1,.c2{display:flex;flex-direction:column;gap:12px;min-height:0}
+  .totalbox .v{font-size:2.2rem}.btn.teal{font-size:1.9rem}
+  .line{grid-template-columns:1fr 110px 90px 44px;padding:10px 12px}
+}

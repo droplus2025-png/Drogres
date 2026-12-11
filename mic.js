@@ -1,0 +1,57 @@
+// Microphone button. Uses the browser's speech recognition (Chrome / Edge on Windows and Android; needs internet).
+//  - single mode: one tap, one phrase, then it stops.
+//  - open mode (getOpen() true): one tap starts a listening session; every phrase (a short pause ends it) is handed over
+//    to the screen; the session restarts by itself when the browser stops it; a second tap ends it.
+import { toast } from './toast.js';
+
+// The app installs a gate (subscription check). Voice is the weakest lock: recognition itself runs in the browser, so this only keeps honest shops honest.
+let gate = null;
+export const setVoiceGate = (fn) => { gate = fn; };
+export const voiceSupported = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const MSG = { 'not-allowed': 'اسمح للمتصفح باستعمال الميكروفون', 'service-not-allowed': 'اسمح للمتصفح باستعمال الميكروفون', network: 'البحث الصوتي يحتاج إنترنت',
+  'no-speech': 'لم أسمع شيئاً', 'audio-capture': 'لا يوجد ميكروفون' };
+const FATAL = new Set(['not-allowed', 'service-not-allowed', 'audio-capture', 'network']);
+const IDLE_MS = 90000;                                          // an open microphone that hears nothing for 90 s switches itself off
+
+export function bindMic(btn, onAlts, getLang = () => 'ar-MA', getOpen = () => false) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!btn) return;
+  if (!SR) { btn.remove(); return; }
+  let rec = null, active = false, open = false, last = 0;
+  const off = () => { active = false; rec = null; btn.classList.remove('on'); };
+  function start() {
+    if (!active) return;
+    if (!btn.isConnected) return off();                         // the screen was left: stop listening
+    const r = new SR();
+    r.lang = getLang() || 'ar-MA'; r.maxAlternatives = 5; r.interimResults = false; r.continuous = open;
+    let heard = false, t0 = performance.now(), failed = false;
+    r.onstart = () => btn.classList.add('on');
+    r.onresult = (e) => {
+      for (let k = e.resultIndex; k < e.results.length; k++) {
+        const res = e.results[k]; if (!res.isFinal && open) continue;
+        const alts = []; for (let i = 0; i < res.length; i++) alts.push({ t: res[i].transcript, c: res[i].confidence || 0.8 });
+        heard = true; last = performance.now(); onAlts(alts, t0); t0 = performance.now();
+      }
+    };
+    r.onerror = (e) => {
+      if (e.error === 'aborted') return;
+      if (FATAL.has(e.error) || !open) { failed = true; if (e.error !== 'no-speech' || !open) toast(MSG[e.error] || 'تعذّر البحث الصوتي', true, 2500); }
+      if (FATAL.has(e.error) || !open) active = false;
+    };
+    r.onend = () => {
+      if (active && open && !failed) {                          // the browser ends a session after some silence: listen again
+        if (performance.now() - last > IDLE_MS) { off(); return toast('أُغلق الميكروفون لعدم وجود كلام', false, 2000); }
+        rec = null; return setTimeout(start, 150);
+      }
+      const hadSpeech = heard; off();
+      if (!hadSpeech && !failed && !open) toast(MSG['no-speech'], true, 1500);
+    };
+    rec = r;
+    try { r.start(); } catch { off(); }
+  }
+  btn.addEventListener('click', async () => {
+    if (active) { active = false; try { rec?.stop(); } catch { /* already stopped */ } btn.classList.remove('on'); return; }   // second tap = stop
+    if (gate && !(await gate())) return;
+    open = !!getOpen(); active = true; last = performance.now(); start();
+  });
+}

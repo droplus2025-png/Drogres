@@ -1,0 +1,42 @@
+/* Home screen. The effective look of BuyN's home, written once (no layered overrides). */
+.homehead{display:flex;align-items:center;gap:12px;padding:10px 14px 4px}
+.homehead img{height:64px;border-radius:14px;border:2px solid var(--gold)}
+.homehead .date{color:var(--muted)}.homehead .date .yr{color:var(--gold);font-weight:800}
+.homehead .homeout{margin-inline-start:auto;align-self:flex-start;padding:8px 14px;color:var(--gold)}
+/* shop name: gold gradient with a 3D relief (drop-shadows follow the clipped letters) */
+.homehead .name{font-size:1.9rem;font-weight:900;letter-spacing:.5px;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,#fff3b0 0%,#ffd84d 28%,#e3a622 52%,#b97a0c 74%,#ffd24a 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 0 #8a5a00) drop-shadow(0 2px 0 #6b4400) drop-shadow(0 3px 0 #4d3000) drop-shadow(0 6px 5px #000a)}
+
+.toprow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toprow .tile{flex-direction:column;justify-content:center;text-align:center;gap:2px;min-height:112px;padding:10px 8px;border-radius:20px;box-shadow:0 6px 0 #0006}
+.toprow .tile .ico{font-size:2.3rem;line-height:1}
+.toprow .tile .t1{font-size:1.3rem}.toprow .tile.sell .t2{font-size:.78rem}
+.toprow .tile.sell{background:linear-gradient(165deg,#ffe48f,#e3a622);color:var(--ink);border-color:#fff3c0;box-shadow:0 6px 0 #8a5d05,0 0 18px #f5c54255}
+.toprow .tile.sell .t2{color:#4a3a05}
+.toprow .tile.quick{background:linear-gradient(165deg,#e4ff8a,#7ccf1a);color:#10260a;border-color:#f4ffd0;box-shadow:0 6px 0 #3f7a07,0 0 20px #b6f23c77}
+.toprow .tile.quick .t2{color:#2c5410}
+.toprow .tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #0006}
+
+.invrow .tile{width:100%;flex-direction:row;min-height:60px;justify-content:center;padding:8px 14px;border-color:var(--teal);background:linear-gradient(160deg,#124a66,#0d2f58)}
+.invrow .tile .ico{font-size:1.6rem}.invrow .tile .t2{display:none}
+
+/* tinted tiles: one accent colour per tile */
+.tile{--ac:var(--gold);border-color:var(--ac)}
+.tile .ico{background:#ffffff14;border-radius:12px;padding:4px 0}
+.tile[data-id=suppliers],.tile[data-id=customers]{--ac:#ffb74d}
+.tile[data-id=expenses]{--ac:#ff6b9a}
+.tile[data-id=purchase],.tile[data-id=stock]{--ac:#2bd4bd}
+.tile[data-id=returns]{--ac:#a78bfa}.tile[data-id=returns] .ico{background:#a78bfa33}
+.tile[data-id=craftsmen]{--ac:#ff8a65}.tile[data-id=craftsmen] .ico{background:#ff8a6533}
+.tile[data-id=cash]{--ac:var(--lime)}
+.tile[data-id=admin],.tile[data-id=settings]{--ac:#5b8dff}
+.tile.admin{grid-column:1/-1;justify-content:center;text-align:center}
+
+@media (min-width:900px){
+  .homehead{padding:22px 22px 8px}.homehead img{height:96px}.homehead .name{font-size:2.4rem}
+  .grid2{grid-template-columns:repeat(4,1fr);gap:14px}
+  .tile{min-height:130px;flex-direction:column;justify-content:center;text-align:center;padding:18px}
+  .tile .ico{font-size:2.6rem}.tile .t1{font-size:1.25rem}
+  .toprow .tile{min-height:120px}.toprow .tile .t1{font-size:1.9rem}
+}

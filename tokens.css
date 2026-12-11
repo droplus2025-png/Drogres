@@ -1,0 +1,20 @@
+/* Drogres design tokens: royal blue, gold, silver (the identity of the logo). Nothing else in the CSS hard-codes a brand colour. */
+@font-face{font-family:'Tajawal';font-weight:400;src:local('Tajawal Regular'),local('Tajawal-Regular')}
+@font-face{font-family:'Tajawal';font-weight:500;src:local('Tajawal Medium'),local('Tajawal-Medium')}
+@font-face{font-family:'Tajawal';font-weight:700;src:local('Tajawal Bold'),local('Tajawal-Bold')}
+@font-face{font-family:'Tajawal';font-weight:800;src:local('Tajawal ExtraBold'),local('Tajawal-ExtraBold')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;src:url(../../../assets/fonts/NotoNaskhArabic-Regular.woff) format('woff')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:500;src:url(../../../assets/fonts/NotoNaskhArabic-Medium.woff) format('woff')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:600;src:url(../../../assets/fonts/NotoNaskhArabic-SemiBold.woff) format('woff')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;src:url(../../../assets/fonts/NotoNaskhArabic-Bold.woff) format('woff')}
+:root{
+  /* surfaces */
+  --bg:#00175f; --bar:#002e90; --panel:#0a3a9e; --panel2:#04257a; --line:#2f5fd0; --line2:#1f3a80;
+  /* brand */
+  --gold:#fdc621; --gold2:#e0a21c; --gold-hi:#ffd966; --ink:#1b1400; --silver:#e1e2e6;
+  /* text and states */
+  --text:#f2f5ff; --muted:#9fb2e6; --red:#ff6b6b; --ok:#4cd98a; --amber:#e8a020; --lime:#b6f23c; --teal:#2bb5a0;
+  --green:#22c55e; --green-d:#0c2f22; --rose:#ff8fa3; --rose-d:#e5566f; --hot:#ff3d7f; --hot2:#c4124f; --lime2:#7ccf1a;
+  --font:"Tajawal","Dubai","Segoe UI",system-ui,-apple-system,Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  --radius:14px; --radius-lg:20px;
+}

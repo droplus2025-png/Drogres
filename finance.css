@@ -1,0 +1,14 @@
+/* Debts, expenses, cash. */
+.dbt-top{display:flex;gap:8px;align-items:stretch;flex-shrink:0}.dbt-top .inp{flex:1;min-width:0}
+.dbt-sum{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);min-width:112px}
+.dbt-sum span{font-size:.68rem;color:var(--muted);white-space:nowrap}.dbt-sum b{font-size:1.2rem;color:var(--gold);line-height:1.2}
+.dbt-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;flex-shrink:0}
+.dbt-tab{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbt-tab.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}.dbt-tab.add{border-color:var(--gold);color:var(--gold)}
+.inv{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;text-align:right}
+.party .phead{width:100%;background:none}.party.sel{border-color:var(--gold)!important;background:#0a3a9e}
+.pbody:empty{display:none}
+/* Returns */
+.ret-head{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.ret-line{display:flex;flex-direction:column;gap:6px;flex-shrink:0}.ret-name{display:flex;justify-content:space-between;gap:8px}
+.ret-sum{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}.ret-sum b{font-size:1.3rem;color:var(--gold)}

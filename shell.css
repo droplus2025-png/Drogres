@@ -1,0 +1,32 @@
+/* The computer shell. Below 1100 px the rail is hidden and the program is exactly the phone layout. */
+#shell{flex:1;display:flex;min-height:0}
+#work{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#rail{display:none}
+@media (min-width:1100px){
+  #app.shelled{max-width:1800px}
+  #rail{display:flex;flex-direction:column;gap:4px;width:232px;flex-shrink:0;padding:12px 10px;overflow:auto;background:linear-gradient(180deg,var(--bar),var(--panel2));border-inline-start:1px solid var(--line)}
+  .rhead{display:flex;align-items:center;gap:10px;padding:2px 4px 10px}.rhead img{height:44px;border-radius:10px;border:2px solid var(--gold)}
+  .rname{font-weight:900;font-size:1.05rem;color:var(--gold);line-height:1.2;word-break:break-word}
+  .rsep{height:1px;background:var(--line2);margin:5px 4px}
+  .ritem{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border-radius:12px;background:transparent;color:var(--text);text-align:start;font-weight:700;border:1px solid transparent;position:relative}
+  .ritem:hover:not(:disabled){background:#ffffff12}
+  .ritem.on{background:#fdc62122;border-color:var(--gold);color:var(--gold-hi)}
+  .ritem:disabled{opacity:.35;cursor:not-allowed}
+  .rico{width:30px;text-align:center;font-size:1.25rem;flex-shrink:0}.rtxt{flex:1;font-size:.98rem}
+  .ritem kbd{font:inherit;font-size:.68rem;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 5px;direction:ltr}
+  .ritem .badge{position:absolute;inset-inline-end:44px;top:50%;transform:translateY(-50%);font-size:.7rem}
+  .ritem[data-id=sell]{background:linear-gradient(160deg,#ffdc78,#e0a21c);color:var(--ink)}.ritem[data-id=sell] kbd{color:#3a2d00;border-color:#3a2d0066}
+  .ritem[data-id=quick]{background:linear-gradient(160deg,#d9ff7a,#8fd61f);color:#1c3000}.ritem[data-id=quick] kbd{color:#1c3000;border-color:#1c300066}
+  .ritem[data-id=sell].on,.ritem[data-id=quick].on{outline:3px solid #fff;outline-offset:-3px}
+  .rfoot{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:10px}.rwho{font-size:.8rem;padding:0 6px}
+  .ritem.out{color:var(--gold)}
+  /* the screens fill the work area; their own 2-pane layouts (sale) keep working */
+  #work .homehead{padding:14px 22px 6px}
+}
+/* shorter screens (laptops): tighter rail so everything, including exit, stays visible without scrolling */
+@media (min-width:1100px) and (max-height:880px){
+  #rail{gap:2px;padding:8px}
+  .rhead{padding:0 4px 6px}.rhead img{height:36px}
+  .ritem{padding:6px 8px;border-radius:10px}.rico{width:26px;font-size:1.1rem}.rtxt{font-size:.9rem;white-space:nowrap}
+  .rsep{margin:3px 4px}.rfoot{padding-top:6px}
+}

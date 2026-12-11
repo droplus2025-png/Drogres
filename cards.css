@@ -1,0 +1,14 @@
+/* Cards used by the administration screens: label/value rows, group titles, switch rows, meters. */
+.cards{display:flex;flex-direction:column;gap:12px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.kv:last-child{border-bottom:0}.kv b{text-align:left}
+.grp{margin:12px 0 4px;color:var(--gold);font-weight:800}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.meter{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0}.meter i{display:block;height:100%;background:var(--teal)}
+.meter.warn i{background:var(--amber)}.meter.full i{background:var(--red)}
+.banner{border-radius:var(--radius);padding:10px 12px;border:1px solid var(--amber);background:#2d2406;color:var(--amber);font-weight:700}
+.banner.ok{border-color:var(--ok);background:#0b2a1f;color:var(--ok)}
+.codebox{direction:ltr;font-size:1.6rem;text-align:center;margin:12px 0;color:var(--gold);user-select:all;letter-spacing:.08em}
+textarea.inp{resize:vertical;min-height:90px;font-family:inherit}
+.say{border-inline-start:3px solid var(--gold);padding-inline-start:10px;margin-top:4px;color:var(--silver)}
+@media (min-width:900px){.cards{display:grid;grid-template-columns:1fr 1fr;align-items:start}}

@@ -1,0 +1,23 @@
+/* Stock table (code | product | purchase | sale | quantity, left to right), category groups, product form. */
+.trow{display:grid;grid-template-columns:10% 60% 10% 10% 10%;gap:0;padding:9px 2px;border-bottom:1px solid #1f3a80;align-items:center;font-size:.95rem;width:100%;background:none;border-inline:0;border-top:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+.trow>div{padding:0 3px;min-width:0}
+.trow.h{color:var(--muted);font-size:.8rem;position:sticky;top:0;background:var(--bg);cursor:default;z-index:1}
+.trow .n{white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:start}
+.trow .num{text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
+.trow .c0{color:var(--gold)}
+.trow .z{color:var(--red);font-weight:800}
+.trow.bad{background:#3a1218;color:#ff9a9a;border-radius:8px}
+.trow.bad .c0,.trow.bad .n{color:#ff9a9a}
+.cat-h{display:flex;align-items:center;gap:10px;margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#0a3a9e,#04257a);border:1px solid var(--line);cursor:pointer;font-weight:800}
+.cat-h b{color:var(--gold);font-size:1.3rem;min-width:22px}.cat-h .cn{flex:1;text-align:left;color:var(--silver)}.cat-h .cc{color:var(--muted);font-size:.9rem}
+.next{animation:nx 1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes nx{0%,100%{box-shadow:0 0 0 0 #fdc62100}50%{box-shadow:0 0 0 6px #fdc621cc,0 0 22px #fdc621}}
+@media (prefers-reduced-motion:reduce){.next{animation:none;box-shadow:0 0 0 4px #fdc621}}
+.sw input[type=checkbox]{width:24px;height:24px}
+.catrow{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:6px}
+.catrow button{padding:10px 0;font-weight:800;font-size:1.1rem;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.catrow button.on{background:#22c55e;color:#04260f;border-color:#86efac}.codebox.locked .catrow{opacity:.45}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.pf-code{display:flex;align-items:center;gap:6px}.pf-code .code{flex:1;min-width:0;text-align:left;font-weight:800;color:var(--gold)}.codebox .cn{color:var(--gold)}
+.dupe{color:var(--amber);font-weight:700;min-height:0}
+@media (min-width:900px){.trow{grid-template-columns:10% 60% 10% 10% 10%;font-size:1.05rem;padding:13px 6px}.trow .num{font-size:1rem}}
