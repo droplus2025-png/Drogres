@@ -1,0 +1,12 @@
+{
+  "name": "drogres",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drogres - offline-first sales and stock app (PC + phone), subscription-based cloud features",
+  "scripts": {
+    "test": "node --test",
+    "load": "node --max-old-space-size=4096 tests/load/load.mjs",
+    "profile": "node tests/load/profile.mjs"
+  }
+}
